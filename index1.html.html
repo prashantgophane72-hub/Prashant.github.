@@ -1,0 +1,45 @@
+<html>
+<head>
+	<title>Rock Paper Scissor App by Kamal Sir</title>
+	<style>
+		* { font-size: 40px; text-align: center; }
+		body { background-color: azure; }
+		.btn { width: 20%; border-radius: 30px; }
+	</style>
+</head>
+<body>
+	<h1>Rock Paper Scissor</h1>
+	<form onsubmit="winner(event)">
+		<input type="submit" value="rock" class="btn"/>
+		<input type="submit" value="paper" class="btn"/>
+		<input type="submit" value="scissors" class="btn"/>
+	</form>
+
+	<h2 id="msg"></h2>
+
+	<script>
+	function winner(event) {
+		event.preventDefault();  // stop form refresh
+		let msg = document.getElementById("msg");
+		let user = event.submitter.value;
+
+		let choices = ["rock", "paper", "scissors"];
+		let computer = choices[Math.floor(Math.random() * choices.length)];
+
+		if (user === computer) {
+			msg.innerHTML = user + " vs " + computer + " → It's a tie!";
+		}
+		else if (
+			(user === "rock" && computer === "scissors") ||
+			(user === "paper" && computer === "rock") ||
+			(user === "scissors" && computer === "paper")
+		) {
+			msg.innerHTML = user + " vs " + computer + " → You win!";
+		}
+		else {
+			msg.innerHTML = user + " vs " + computer + " → Computer wins!";
+		}
+	}
+	</script>
+</body>
+</html>
